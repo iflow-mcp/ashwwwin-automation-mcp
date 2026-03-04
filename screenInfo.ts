@@ -1,11 +1,18 @@
 import { FastMCP, imageContent } from "fastmcp";
 import { z } from "zod";
 import * as child_process from "child_process";
-const nutjs = require("./nutjs/nut.js/core/nut.js/dist/index.js");
-const { screen } = nutjs;
+
+let screen: any;
+
+try {
+  const nutjs = require("./nutjs/nut.js/core/nut.js/dist/index.js");
+  screen = nutjs.screen;
+} catch (e) {
+  // nutjs not available
+}
 
 export const screenInfo = async (nutjsAvailable: boolean) => {
-  if (nutjsAvailable) {
+  if (nutjsAvailable && screen) {
     try {
       const width = await screen.width();
       const height = await screen.height();

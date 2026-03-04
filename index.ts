@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { FastMCP, imageContent } from "fastmcp";
 import { z } from "zod";
 import * as child_process from "child_process";
